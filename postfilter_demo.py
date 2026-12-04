@@ -1,9 +1,9 @@
 """KROK 5b — dlaczego filtr musi działać W bazie, a nie PO wyszukiwaniu.
 
 Użycie:
-    python step5_postfilter_demo.py
-    python step5_postfilter_demo.py --text "czerwony samochód" -k 3 --hour-min 19
-    python step5_postfilter_demo.py --text "samochód" -k 5 --date 2026-05-30
+    python postfilter_demo.py
+    python postfilter_demo.py --text "czerwony samochód" -k 3 --hour-min 19
+    python postfilter_demo.py --text "samochód" -k 5 --date 2026-05-30
 
 Dwa podejścia do "znajdź podobne, ale tylko spełniające warunek":
 

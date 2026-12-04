@@ -62,15 +62,15 @@ Indeksowanie (dodaje tylko nowe zdjęcia; `--prune` usuwa z bazy zdjęcia, któr
 `--recreate` buduje kolekcję od zera):
 
 ```bash
-python step3_index_qdrant.py photos/
+python index_photos.py photos/
 ```
 
 Wyszukiwanie opisem, innym zdjęciem albo zdjęciem, które już jest w bazie:
 
 ```bash
-python step3_search_qdrant.py --text "czarne auto ze spojlerem"
-python step3_search_qdrant.py --image ~/Downloads/zdjecie.jpg
-python step3_search_qdrant.py --like photos/IMG_0001.jpg -k 5
+python search.py --text "czarne auto ze spojlerem"
+python search.py --image ~/Downloads/zdjecie.jpg
+python search.py --like photos/IMG_0001.jpg -k 5
 ```
 
 Przydatne opcje:
@@ -91,14 +91,14 @@ Przydatne opcje:
 Przykład z filtrem:
 
 ```bash
-python step3_search_qdrant.py --text "biały samochód" --hour-min 19 --min-score 0.25 --html
+python search.py --text "biały samochód" --hour-min 19 --min-score 0.25 --html
 open data/results.html
 ```
 
 Podgląd metadanych w bazie (lista obiektywów, liczba zdjęć w każdej godzinie itp.):
 
 ```bash
-python step5_payload_indexes.py
+python payload_indexes.py
 ```
 
 ## Testowanie i diagnostyka
@@ -107,21 +107,21 @@ Tabela podobieństw między kilkoma opisami a zdjęciami z folderu. Pozwala spra
 rozpoznaje to, co jest na zdjęciach:
 
 ```bash
-python step1_similarity.py photos/ -t "czerwony samochód" "motocykl" "pomnik"
+python similarity_matrix.py photos/ -t "czerwony samochód" "motocykl" "pomnik"
 ```
 
 Wyszukiwanie bez bazy danych, porównując zapytanie z każdym zdjęciem po kolei (numpy).
 Przydaje się do sprawdzenia, czy baza zwraca te same wyniki:
 
 ```bash
-python step2_index.py photos/
-python step2_search.py --text "czerwony samochód"
+python numpy_index.py photos/
+python numpy_search.py --text "czerwony samochód"
 ```
 
 Porównanie: wyszukiwanie z filtrem w bazie kontra odfiltrowanie wyników po wyszukiwaniu:
 
 ```bash
-python step5_postfilter_demo.py --text "czerwony samochód" --hour-min 19
+python postfilter_demo.py --text "czerwony samochód" --hour-min 19
 ```
 
 ### Test wydajności
@@ -130,10 +130,10 @@ Buduje osobną kolekcję ze 100 tys. syntetycznych wektorów i mierzy dokładno�
 zapytań indeksu HNSW w porównaniu z pełnym przeszukaniem. Kolekcja zajmuje ok. 300 MB.
 
 ```bash
-python step6_build.py                          # kolekcja 'bench' (m=16, ef_construct=100)
-python step6_bench.py                          # różne hnsw_ef, filtry z indeksem i bez
-python step6_bench.py --phases quant           # kwantyzacja int8
-python step6_build.py --collection bench_m4 --m 4 --ef-construct 32
-python step6_bench.py --collection bench_m4
-python step6_build.py --delete bench_m4        # usunięcie kolekcji
+python bench_build.py                          # kolekcja 'bench' (m=16, ef_construct=100)
+python bench_run.py                          # różne hnsw_ef, filtry z indeksem i bez
+python bench_run.py --phases quant           # kwantyzacja int8
+python bench_build.py --collection bench_m4 --m 4 --ef-construct 32
+python bench_run.py --collection bench_m4
+python bench_build.py --delete bench_m4        # usunięcie kolekcji
 ```

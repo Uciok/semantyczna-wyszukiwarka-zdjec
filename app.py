@@ -29,7 +29,7 @@ from qdrant_client import models
 
 from common import embed_images, embed_texts, load_image
 from qdrant_store import COLLECTION, build_filter, create_payload_indexes, describe, ensure_collection, get_client
-from step3_index_qdrant import index_folder
+from index_photos import index_folder
 
 st.set_page_config(page_title="Semantyczna wyszukiwarka zdjęć", page_icon="🔎", layout="wide")
 

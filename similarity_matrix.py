@@ -3,8 +3,8 @@
 Liczy wektory dla kilku zdjęć i kilku opisów, a potem drukuje macierz podobieństw tekst × obraz.
 
 Użycie:
-    python step1_similarity.py photos/
-    python step1_similarity.py photos/ -t "pies" "zachód słońca" "jedzenie na talerzu" -n 8
+    python similarity_matrix.py photos/
+    python similarity_matrix.py photos/ -t "pies" "zachód słońca" "jedzenie na talerzu" -n 8
 
 Na co patrzeć:
 - kształt wektora (512) i jego długość po normalizacji (1.0),

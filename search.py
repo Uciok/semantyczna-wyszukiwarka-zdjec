@@ -1,12 +1,12 @@
 """KROK 3b — wyszukiwanie przez Qdranta.
 
 Użycie (te same trzy tryby co w kroku 2):
-    python step3_search_qdrant.py --text "czarne auto ze spojlerem"
-    python step3_search_qdrant.py --image ~/Downloads/jakies_zdjecie.jpg
-    python step3_search_qdrant.py --like photos/DSC01847-Poprawione-Szum.JPG -k 5 --html
-    python step3_search_qdrant.py --text "czerwony samochód" --min-score 0.25
-    python step3_search_qdrant.py --text "biały samochód" --hour-min 19          # + filtr (krok 5)
-    python step3_search_qdrant.py --like photos/DSC01847-Poprawione-Szum.JPG --lens "FE 28mm F2" --hour-max 17
+    python search.py --text "czarne auto ze spojlerem"
+    python search.py --image ~/Downloads/jakies_zdjecie.jpg
+    python search.py --like photos/DSC01847-Poprawione-Szum.JPG -k 5 --html
+    python search.py --text "czerwony samochód" --min-score 0.25
+    python search.py --text "biały samochód" --hour-min 19          # + filtr (krok 5)
+    python search.py --like photos/DSC01847-Poprawione-Szum.JPG --lens "FE 28mm F2" --hour-max 17
 
 Zamiast `matrix @ query` + argpartition wysyłamy zapytanie do serwera: query_points().
 """

@@ -1,10 +1,10 @@
 """KROK 6b — HNSW vs brute force: recall@k i czas. Filtry z indeksem i bez. Kwantyzacja.
 
 Użycie:
-    python step6_bench.py                                  # fazy: exact, ef, filter
-    python step6_bench.py --phases ef --ef 8 16 32 64 128 256
-    python step6_bench.py --phases quant                   # włącza int8, mierzy, potem wyłącza
-    python step6_bench.py --collection bench_m4            # inna kolekcja z step6_build.py
+    python bench_run.py                                  # fazy: exact, ef, filter
+    python bench_run.py --phases ef --ef 8 16 32 64 128 256
+    python bench_run.py --phases quant                   # włącza int8, mierzy, potem wyłącza
+    python bench_run.py --collection bench_m4            # inna kolekcja z bench_build.py
 
 Pojęcia:
     recall@k — jaka część PRAWDZIWYCH k najbliższych sąsiadów (z brute force w numpy)

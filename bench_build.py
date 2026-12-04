@@ -1,15 +1,15 @@
 """KROK 6a — zbuduj dużą syntetyczną kolekcję i zmierz budowę indeksu HNSW.
 
 Użycie:
-    python step6_build.py                                   # 100k wektorów, m=16, ef_construct=100
-    python step6_build.py --collection bench_m4 --m 4       # rzadszy graf — porównaj recall
-    python step6_build.py --collection bench_m32 --m 32 --ef-construct 200
-    python step6_build.py --delete bench_m4                 # usuń kolekcję (zwolnij dysk/RAM)
+    python bench_build.py                                   # 100k wektorów, m=16, ef_construct=100
+    python bench_build.py --collection bench_m4 --m 4       # rzadszy graf — porównaj recall
+    python bench_build.py --collection bench_m32 --m 32 --ef-construct 200
+    python bench_build.py --delete bench_m4                 # usuń kolekcję (zwolnij dysk/RAM)
 
 Parametry HNSW (graf "małych światów" w kilku warstwach):
     m             — ile krawędzi ma każdy węzeł. Więcej = lepszy recall, więcej RAM, wolniejsza budowa.
     ef_construct  — jak szeroko szukamy sąsiadów PODCZAS BUDOWY. Więcej = lepszy graf, wolniejsza budowa.
-    (ef przy WYSZUKIWANIU ustawia się per zapytanie — to testuje step6_bench.py)
+    (ef przy WYSZUKIWANIU ustawia się per zapytanie — to testuje bench_run.py)
 """
 import argparse
 import json
@@ -100,7 +100,7 @@ def main() -> None:
                 ef_construct=args.ef_construct, upload_s=round(t_upload, 1), index_s=round(t_index, 1))
     (DATA_DIR / f"bench_{args.collection}.json").write_text(json.dumps(meta, indent=1))
     print(f"Parametry zapisane w data/bench_{args.collection}.json — teraz: "
-          f"python step6_bench.py --collection {args.collection}")
+          f"python bench_run.py --collection {args.collection}")
 
 
 if __name__ == "__main__":

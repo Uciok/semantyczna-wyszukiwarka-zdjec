@@ -1,7 +1,7 @@
 """KROK 5a — indeksy na metadanych (payload index) i podgląd danych bez wektorów.
 
 Użycie:
-    python step5_payload_indexes.py
+    python payload_indexes.py
 
 Pokazuje, że baza wektorowa umie też zwykłe zapytania "jak SQL", bez żadnego wektora:
 - facet  ≈ SELECT lens, COUNT(*) ... GROUP BY lens

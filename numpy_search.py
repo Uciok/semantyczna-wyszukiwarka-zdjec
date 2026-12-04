@@ -1,10 +1,10 @@
 """KROK 2b — wyszukiwanie brute force (exact kNN) w macierzy numpy.
 
 Użycie:
-    python step2_search.py --text "pies biegnący po plaży"
-    python step2_search.py --image ~/Downloads/jakies_zdjecie.jpg   # zdjęcie spoza indeksu
-    python step2_search.py --like photos/IMG_0042.jpg                # "pokaż podobne kadry"
-    python step2_search.py --text "góry" -k 12 --html                # galeria w data/results.html
+    python numpy_search.py --text "pies biegnący po plaży"
+    python numpy_search.py --image ~/Downloads/jakies_zdjecie.jpg   # zdjęcie spoza indeksu
+    python numpy_search.py --like photos/IMG_0042.jpg                # "pokaż podobne kadry"
+    python numpy_search.py --text "góry" -k 12 --html                # galeria w data/results.html
 
 Cały "silnik" to jedna linijka:  scores = matrix @ query
 Dla N wektorów to N iloczynów skalarnych — złożoność O(N·d). Przy 10 tys. zdjęć to
@@ -43,7 +43,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if not EMB_FILE.exists():
-        raise SystemExit("Brak indeksu — najpierw uruchom: python step2_index.py photos/")
+        raise SystemExit("Brak indeksu — najpierw uruchom: python numpy_index.py photos/")
     matrix = np.load(EMB_FILE)
     paths: list[str] = json.loads(PATHS_FILE.read_text())
 

@@ -1,7 +1,7 @@
 """KROK 2a — zbuduj "bazę wektorową" ręcznie: macierz numpy na dysku.
 
 Użycie:
-    python step2_index.py photos/
+    python numpy_index.py photos/
 
 Wynik:
     data/embeddings.npy  — macierz (N, 512) float32, wiersz i = wektor zdjęcia i

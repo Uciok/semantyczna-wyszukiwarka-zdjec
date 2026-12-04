@@ -117,7 +117,7 @@ def add_filter_args(ap) -> None:
     f.add_argument("--before", help="zrobione przed, np. '2026-05-29T19:00:00'")
     f.add_argument("--hour-min", type=int, help="godzina od (0-23), np. 18")
     f.add_argument("--hour-max", type=int, help="godzina do (0-23), włącznie")
-    f.add_argument("--lens", help="dokładna nazwa obiektywu (lista: step5_payload_indexes.py)")
+    f.add_argument("--lens", help="dokładna nazwa obiektywu (lista: payload_indexes.py)")
     f.add_argument("--not-lens", help="wyklucz obiektyw")
     f.add_argument("--orientation", choices=["pionowe", "poziome", "kwadrat"])
     f.add_argument("--iso-max", type=int, help="ISO nie wyższe niż")

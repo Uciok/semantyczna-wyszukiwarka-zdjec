@@ -1,9 +1,9 @@
 """KROK 3a — indeksowanie zdjęć do Qdranta (zamiast macierzy numpy).
 
 Użycie:
-    python step3_index_qdrant.py photos/              # dodaje tylko NOWE zdjęcia
-    python step3_index_qdrant.py photos/ --prune      # + usuwa z bazy zdjęcia, których już nie ma na dysku
-    python step3_index_qdrant.py photos/ --recreate   # kasuje kolekcję i buduje od zera
+    python index_photos.py photos/              # dodaje tylko NOWE zdjęcia
+    python index_photos.py photos/ --prune      # + usuwa z bazy zdjęcia, których już nie ma na dysku
+    python index_photos.py photos/ --recreate   # kasuje kolekcję i buduje od zera
 
 Różnica względem kroku 2:
 - krok 2 za każdym razem liczył WSZYSTKO od nowa i nadpisywał cały plik,

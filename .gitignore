@@ -1,0 +1,13 @@
+# środowisko
+.venv/
+__pycache__/
+
+# dane lokalne: własne zdjęcia (EXIF!), indeks numpy, baza Qdranta
+photos/*
+!photos/.gitkeep
+data/
+qdrant_storage/
+
+# system / narzędzia
+.DS_Store
+.claude/

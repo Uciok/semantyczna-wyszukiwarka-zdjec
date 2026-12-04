@@ -1,0 +1,8 @@
+sentence-transformers>=3.0
+torch
+pillow
+pillow-heif
+numpy
+tqdm
+qdrant-client>=1.12
+streamlit>=1.40

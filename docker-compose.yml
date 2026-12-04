@@ -1,0 +1,14 @@
+# Qdrant — serwer bazy wektorowej.
+#   docker compose up -d      → start w tle
+#   docker compose down       → stop (dane zostają w ./qdrant_storage)
+# Panel w przeglądarce: http://localhost:6333/dashboard
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"   # REST API + dashboard
+      - "6334:6334"   # gRPC (szybszy protokół, opcjonalny)
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    restart: unless-stopped

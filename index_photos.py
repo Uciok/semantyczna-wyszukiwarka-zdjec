@@ -1,14 +1,14 @@
-"""KROK 3a — indeksowanie zdjęć do Qdranta (zamiast macierzy numpy).
+"""Indeksowanie zdjęć do Qdranta (zamiast macierzy numpy).
 
 Użycie:
     python index_photos.py photos/              # dodaje tylko NOWE zdjęcia
     python index_photos.py photos/ --prune      # + usuwa z bazy zdjęcia, których już nie ma na dysku
     python index_photos.py photos/ --recreate   # kasuje kolekcję i buduje od zera
 
-Różnica względem kroku 2:
-- krok 2 za każdym razem liczył WSZYSTKO od nowa i nadpisywał cały plik,
+Różnica względem numpy_index.py:
+- numpy_index.py za każdym razem liczy WSZYSTKO od nowa i nadpisuje cały plik,
 - tu każde zdjęcie to osobny punkt z ID = hash pliku, więc liczymy wektory tylko dla nowych.
-  Baza obsługuje dodawanie/usuwanie pojedynczych punktów — macierz numpy tego nie umiała.
+  Baza obsługuje dodawanie/usuwanie pojedynczych punktów — macierz numpy tego nie umie.
 
 Logika jest w funkcji index_folder(), żeby mogła jej używać też aplikacja (app.py).
 """

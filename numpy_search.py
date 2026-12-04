@@ -1,4 +1,4 @@
-"""KROK 2b — wyszukiwanie brute force (exact kNN) w macierzy numpy.
+"""Wyszukiwanie brute force (exact kNN) w macierzy numpy.
 
 Użycie:
     python numpy_search.py --text "pies biegnący po plaży"

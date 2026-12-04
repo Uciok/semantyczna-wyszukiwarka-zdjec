@@ -1,4 +1,4 @@
-"""KROK 2a — zbuduj "bazę wektorową" ręcznie: macierz numpy na dysku.
+"""Zbuduj "bazę wektorową" ręcznie: macierz numpy na dysku.
 
 Użycie:
     python numpy_index.py photos/

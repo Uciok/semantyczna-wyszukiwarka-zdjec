@@ -1,4 +1,4 @@
-"""Syntetyczne dane do benchmarku (krok 6) — deterministyczne z ziarna, więc nie trzeba ich zapisywać.
+"""Syntetyczne dane do benchmarku — deterministyczne z ziarna, więc nie trzeba ich zapisywać.
 
 Dlaczego nie czysty szum (np.random.randn)? Prawdziwe embeddingi są POSKLEJANE w grupy
 (zdjęcia aut leżą blisko siebie, zdjęcia gór gdzie indziej). Losowy szum w 512 wymiarach

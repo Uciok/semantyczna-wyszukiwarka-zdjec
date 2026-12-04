@@ -1,4 +1,4 @@
-"""KROK 5b — dlaczego filtr musi działać W bazie, a nie PO wyszukiwaniu.
+"""Dlaczego filtr musi działać W bazie, a nie PO wyszukiwaniu.
 
 Użycie:
     python postfilter_demo.py

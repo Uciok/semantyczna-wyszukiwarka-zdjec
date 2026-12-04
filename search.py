@@ -1,11 +1,11 @@
-"""KROK 3b — wyszukiwanie przez Qdranta.
+"""Wyszukiwanie przez Qdranta.
 
-Użycie (te same trzy tryby co w kroku 2):
+Użycie (te same trzy tryby co w numpy_search.py):
     python search.py --text "czarne auto ze spojlerem"
     python search.py --image ~/Downloads/jakies_zdjecie.jpg
     python search.py --like photos/DSC01847-Poprawione-Szum.JPG -k 5 --html
     python search.py --text "czerwony samochód" --min-score 0.25
-    python search.py --text "biały samochód" --hour-min 19          # + filtr (krok 5)
+    python search.py --text "biały samochód" --hour-min 19          # + filtr po metadanych
     python search.py --like photos/DSC01847-Poprawione-Szum.JPG --lens "FE 28mm F2" --hour-max 17
 
 Zamiast `matrix @ query` + argpartition wysyłamy zapytanie do serwera: query_points().

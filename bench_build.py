@@ -1,4 +1,4 @@
-"""KROK 6a — zbuduj dużą syntetyczną kolekcję i zmierz budowę indeksu HNSW.
+"""Benchmark, część 1: zbuduj dużą syntetyczną kolekcję i zmierz budowę indeksu HNSW.
 
 Użycie:
     python bench_build.py                                   # 100k wektorów, m=16, ef_construct=100

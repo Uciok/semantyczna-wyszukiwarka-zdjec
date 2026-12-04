@@ -1,4 +1,4 @@
-"""KROK 6b — HNSW vs brute force: recall@k i czas. Filtry z indeksem i bez. Kwantyzacja.
+"""Benchmark, część 2: HNSW vs brute force: recall@k i czas. Filtry z indeksem i bez. Kwantyzacja.
 
 Użycie:
     python bench_run.py                                  # fazy: exact, ef, filter
@@ -28,7 +28,7 @@ REST = "http://localhost:6333"
 
 
 def ground_truth(vectors: np.ndarray, queries: np.ndarray, k: int, mask: np.ndarray | None = None):
-    """Exact kNN w numpy — to samo co krok 2, ale dla wielu zapytań naraz."""
+    """Exact kNN w numpy — to samo co numpy_search.py, ale dla wielu zapytań naraz."""
     if mask is not None:
         idx_map = np.flatnonzero(mask)
         vectors = vectors[idx_map]
@@ -88,7 +88,7 @@ def main() -> None:
     truth = ground_truth(ds.vectors, Q, k)
     np_ms = (time.perf_counter() - t) * 1000 / len(Q)
     t = time.perf_counter()
-    for q in Q[:20]:  # pojedynczo, jak w kroku 2 — uczciwe porównanie z Qdrantem
+    for q in Q[:20]:  # pojedynczo, jak w numpy_search.py — uczciwe porównanie z Qdrantem
         s = ds.vectors @ q
         np.argpartition(-s, k - 1)[:k]
     np_single_ms = (time.perf_counter() - t) * 1000 / 20

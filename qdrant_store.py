@@ -34,7 +34,7 @@ def ensure_collection(client: QdrantClient, recreate: bool = False) -> None:
             # COSINE: Qdrant sam normalizuje wektory przy zapisie, a potem liczy zwykły dot product —
             # dokładnie to, co robiliśmy ręcznie w numpy.
             vectors_config=models.VectorParams(size=VECTOR_SIZE, distance=models.Distance.COSINE),
-            # Parametry HNSW zostawiamy domyślne (m=16, ef_construct=100) — zabawa nimi w kroku 6.
+            # Parametry HNSW zostawiamy domyślne (m=16, ef_construct=100) — ich wpływ mierzy bench_run.py.
         )
         print(f"Utworzono kolekcję '{COLLECTION}'")
         create_payload_indexes(client)
@@ -42,7 +42,7 @@ def ensure_collection(client: QdrantClient, recreate: bool = False) -> None:
 
 # Payload index = zwykły indeks bazodanowy na polu metadanych (jak CREATE INDEX w SQL).
 # Bez niego filtrowanie działa, ale Qdrant musi czytać payload każdego kandydata z osobna,
-# nie zna liczby pasujących punktów i nie może wybrać dobrej strategii (patrz krok 5).
+# nie zna liczby pasujących punktów i nie może wybrać dobrej strategii (patrz postfilter_demo.py).
 # Typ indeksu decyduje, jakie warunki są szybkie:
 #   KEYWORD  → dokładne dopasowanie (MatchValue / MatchAny) + facety (zliczanie wartości)
 #   INTEGER / FLOAT → zakresy (Range) i dopasowanie

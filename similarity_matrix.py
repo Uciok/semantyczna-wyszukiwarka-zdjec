@@ -1,4 +1,4 @@
-"""KROK 1 — zrozum embeddingi.
+"""Macierz podobieństw tekst × obraz dla kilku zdjęć.
 
 Liczy wektory dla kilku zdjęć i kilku opisów, a potem drukuje macierz podobieństw tekst × obraz.
 

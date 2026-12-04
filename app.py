@@ -1,15 +1,15 @@
-"""KROK 7 — interfejs: semantyczna wyszukiwarka zdjęć w Streamlit.
+"""Interfejs: semantyczna wyszukiwarka zdjęć w Streamlit.
 
 Uruchomienie (Qdrant musi działać: docker compose up -d):
     streamlit run app.py
 
-Wszystko, co tu jest, już znasz z poprzednich kroków — aplikacja tylko to skleja:
-    szukanie tekstem / zdjęciem       → embed_texts / embed_images + query_points   (krok 3)
-    przycisk „Podobne”                → query_points(query=<ID punktu>)              (krok 3)
-    filtry w panelu bocznym           → build_filter → query_filter                  (krok 5)
-    lista obiektywów, zakres dat      → facet + scroll z order_by                     (krok 5)
-    hnsw_ef / exact                   → search_params                                 (krok 6)
-    indeksowanie folderu              → index_folder (hash → retrieve → upsert)        (krok 3)
+Aplikacja korzysta z modułów projektu:
+    szukanie tekstem / zdjęciem       → embed_texts / embed_images + query_points   (search.py)
+    przycisk „Podobne”                → query_points(query=<ID punktu>)              (search.py)
+    filtry w panelu bocznym           → build_filter → query_filter                  (qdrant_store.py)
+    lista obiektywów, zakres dat      → facet + scroll z order_by                     (payload_indexes.py)
+    hnsw_ef / exact                   → search_params                                 (bench_run.py)
+    indeksowanie folderu              → index_folder (hash → retrieve → upsert)        (index_photos.py)
 
 Streamlit uruchamia ten plik od góry do dołu przy KAŻDYM kliknięciu. Dlatego:
 - @st.cache_resource trzyma rzeczy "ciężkie" na stałe (klient Qdranta, modele CLIP),
@@ -136,7 +136,7 @@ with st.sidebar:
     if stats["lenses"]:
         lenses = st.multiselect("Obiektyw", stats["lenses"])
 
-    with st.expander("Zaawansowane (krok 6)"):
+    with st.expander("Zaawansowane (indeks HNSW)"):
         hnsw_ef = st.number_input("hnsw_ef (0 = domyślne)", 0, 1024, 0, step=16)
         exact = st.checkbox("exact — brute force, bez HNSW")
 

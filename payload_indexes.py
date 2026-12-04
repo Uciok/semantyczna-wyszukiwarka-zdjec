@@ -1,4 +1,4 @@
-"""KROK 5a — indeksy na metadanych (payload index) i podgląd danych bez wektorów.
+"""Indeksy na metadanych (payload index) i podgląd danych bez wektorów.
 
 Użycie:
     python payload_indexes.py
